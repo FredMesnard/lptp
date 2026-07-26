@@ -17,3 +17,8 @@
 # Generated HTML library and tags (see `clean` in lib/Makefile)
 /lib/html/
 TAGS
+
+# Proof output written at run time to the `tmp' alias (see src/io.pl).
+# The directory itself is kept; its contents are not.
+/tmp/*
+!/tmp/.gitkeep
