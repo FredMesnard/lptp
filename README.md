@@ -7,7 +7,7 @@ Please use a modern browser such as Google Chrome.
 
 1. Install the LPTP system (see the file [INSTALL.md](INSTALL.md)).
 
-2. The directory `lptp/doc` contains the documentation (user.ps).
+2. The directory `lptp/doc` contains the documentation (user.pdf).
 
 3.  In Chapter 1 you will find an example session.
     - Read Chapter 1 (Introduction). Try it out yourself.
