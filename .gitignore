@@ -4,10 +4,6 @@
 # Editor backups
 *~
 
-# Local configuration: each installation writes its own, holding the
-# absolute path to this directory (see step 1 of INSTALL.md).
-/src/system.pl
-
 # Prolog compilation output (see `clean` in src/Makefile)
 *.ql
 *.qlf
