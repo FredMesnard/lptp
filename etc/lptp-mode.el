@@ -654,20 +654,23 @@ imitating normal Unix input editing.
 
 ;; Use `M-x font-lock-mode' to fontify proofs.
 
+;; References used to be shown in `font-lock-reference-face', which Emacs
+;; has since removed in favour of `font-lock-constant-face'.
+
 (defvar lptp-font-lock-keywords
   '(("^:-[ ]*\\([a-z_]*\\)" 1 font-lock-keyword-face)
-    ("lemma(\\([^,)]+\\)" 1 font-lock-reference-face) 
-    ("corollary(\\([^,)]+\\)" 1 font-lock-reference-face) 
-    ("theorem(\\([^,)]+\\)" 1 font-lock-reference-face)
-    ("axiom(\\([^,)]+\\)" 1 font-lock-reference-face)
+    ("lemma(\\([^,)]+\\)" 1 font-lock-constant-face) 
+    ("corollary(\\([^,)]+\\)" 1 font-lock-constant-face) 
+    ("theorem(\\([^,)]+\\)" 1 font-lock-constant-face)
+    ("axiom(\\([^,)]+\\)" 1 font-lock-constant-face)
     ("definition_pred(\\([^,]+\\),\\([0-9]+\\)"
-     (1 font-lock-reference-face) (2 font-lock-reference-face))
+     (1 font-lock-constant-face) (2 font-lock-constant-face))
     ("definition_fun(\\([^,]+\\),\\([0-9]+\\)"
-     (1 font-lock-reference-face) (2 font-lock-reference-face))
+     (1 font-lock-constant-face) (2 font-lock-constant-face))
     ("elimination(\\([^,]+\\),\\([0-9]+\\)"
-     (1 font-lock-reference-face) (2 font-lock-reference-face))
+     (1 font-lock-constant-face) (2 font-lock-constant-face))
     ("introduction(\\([^,]+\\),\\([0-9]+\\)"
-     (1 font-lock-reference-face) (2 font-lock-reference-face))
+     (1 font-lock-constant-face) (2 font-lock-constant-face))
     ("by[ \n\t]+\\([a-z]*\\)" 1 font-lock-keyword-face)
     ("\\(axiom\\)(" 1 font-lock-keyword-face)
     ("\\(lemma\\)(" 1 font-lock-keyword-face)
