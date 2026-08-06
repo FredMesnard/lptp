@@ -4,6 +4,10 @@
 # Editor backups
 *~
 
+# Local configuration: each installation writes its own, holding the
+# absolute path to this directory (see step 1 of INSTALL.md).
+/src/system.pl
+
 # Prolog compilation output (see `clean` in src/Makefile)
 *.ql
 *.qlf
@@ -14,6 +18,9 @@
 /src/*mist
 /src/mist*
 
+# Byte-compiled Emacs mode (see the Emacs section of INSTALL.md)
+*.elc
+
 # Generated HTML library and tags (see `clean` in lib/Makefile)
 /lib/html/
 TAGS
@@ -22,3 +29,7 @@ TAGS
 # The directory itself is kept; its contents are not.
 /tmp/*
 !/tmp/.gitkeep
+
+# The compiled system is moved here by step 7 of INSTALL.md.
+/bin/*
+!/bin/.gitkeep
