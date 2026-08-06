@@ -8,17 +8,23 @@
 - Proofs are typesetted with TeX.
 - HTML files are created with Perl.
 
+**SWI-Prolog 7 and later must be started with `--traditional`.** Without that
+flag `[]` is a reserved constant rather than an atom, and every proof in the
+library that touches lists fails. All the SWI commands below pass it.
+
 
 ## How to install the LPTP - system?
 
-### (0) Unpack the tar file with the command:
+### (0) Get the sources:
 
-        `gunzip -c lptp-1.06.tar.gz | tar xf -`
+```bash
+git clone https://github.com/FredMesnard/LPTP.git
+```
 
-A directory `lptp` is created with the following subdirectories:
+The directory that is created has the following subdirectories:
 
 ```
-        bin             (empty)
+        bin             (empty, for the compiled system)
         doc             (user manual)
         etc             (Emacs mode, Perl scripts)
         examples        (examples)
@@ -28,6 +34,8 @@ A directory `lptp` is created with the following subdirectories:
         tex             (TeX macros)
         tmp             (empty, for temporary files)
 ```
+
+Below, `lptp` stands for that directory.
 
 ### (1) Creating the file `system.pl` in the `lptp/src` directory:
 
@@ -46,6 +54,10 @@ A directory `lptp` is created with the following subdirectories:
     `io__lptp_home('/home/staerk/lptp').`
 
 - Replace the Prolog atom '/home/staerk/lptp' with the full  pathname to your LPTP directory. LPTP must know where it is located in the file system.
+
+- `src/system.pl` holds the path of one particular installation, so it is
+  not kept under version control. Every clone starts without it, and this
+  step is what creates it.
 
 
 ### (2) A first (optional) test: 
@@ -110,7 +122,7 @@ This command concatenates all Prolog source files into one big file `lptp.pl`.
 - Example (SWI-Prolog):
 
 ```prolog
-    unix> pl
+    unix> swipl --traditional
         ?- qcompile('lptp.pl'). % lptp.qlf
         ?- halt.
 ```
@@ -118,7 +130,7 @@ This command concatenates all Prolog source files into one big file `lptp.pl`.
 - Example (GNU Prolog):
 
 ```prolog
-    unix> gplc --global-size 16384 -o lptp lptp.pl
+    unix> gplc --global-size 65536 -o lptp lptp.pl
 ```
 
 ### (4) The real test:
@@ -136,12 +148,25 @@ This command concatenates all Prolog source files into one big file `lptp.pl`.
     ?- halt.
 ```
 
+- Example (SWI-Prolog):
+
+```prolog
+    unix> swipl --traditional
+        ?- consult('lptp.qlf').
+        ?- consult('all.pl').
+        ?- halt.
+```
+
 - Example (GNU Prolog):
 
 ```prolog
     unix> make allg
         unix> lptp < allg.pl
 ```
+
+- Alternatively, run `etc/run-tests.sh swi` or `etc/run-tests.sh gprolog`
+  from the top directory. It does all of the above and reports a summary.
+  This is what the continuous integration workflow runs.
 
 - About 45,000 lines of formal proofs are checked.
 - There should be no error messages.
@@ -180,7 +205,9 @@ have to typeset the file `nat.tex` before you typeset the file `list.tex`.
 
 ### (6) Creating HTML files of the library:
 
-- Edit the string `"/usr/local/bin/perl"` in the files `pr2html.perl` and `pl2html.perl` in the `lptp/etc` directory.
+- The scripts `pr2html.perl` and `pl2html.perl` in the `lptp/etc` directory
+  find Perl through `/usr/bin/env`. If your Perl is somewhere `env` cannot
+  see, edit their first line.
 
 - Goto the `lptp/lib` directory.
 
@@ -197,12 +224,12 @@ have to typeset the file `nat.tex` before you typeset the file `list.tex`.
 
 - Remove all the temporary files in the `lptp/tmp` directory.
 
-- Read `lptp/doc/user.ps`.
+- Read `lptp/doc/user.pdf`.
 
 
 ## How to install the Emacs mode for LPTP?
 
-(The Emacs mode is described in an appendix of `lptp/doc/user.ps`.)
+(The Emacs mode is described in an appendix of `lptp/doc/user.pdf`.)
 
 
 ### (1) Setting up `lptp-mode.el`:
@@ -241,13 +268,13 @@ have to typeset the file `nat.tex` before you typeset the file `list.tex`.
 
 - Include the following into your `.emacs` file:
 
-```bash
+```lisp
         (autoload 'lptp-mode "/home/staerk/lptp/etc/lptp-mode" 
             "Major mode for editing formal proofs" t)
         (setq auto-mode-alist 
             (cons '("\\.pr$" . lptp-mode) auto-mode-alist))
         (transient-mark-mode 1)
-````
+```
 Note: You have to change the string `"/home/staerk/lptp/etc/lptp-mode"`.
 
 
@@ -284,7 +311,7 @@ Note: You have to change the string `"/home/staerk/lptp/etc/lptp-mode"`.
             (add-hook 'font-lock-mode-hook
               (lambda ()
                 (set-face-foreground font-lock-keyword-face "RoyalBlue")
-                (set-face-foreground font-lock-reference-face "ForestGreen")
+                (set-face-foreground font-lock-constant-face "ForestGreen")
                 (set-face-foreground font-lock-comment-face "OrangeRed") ))
     ```
 
