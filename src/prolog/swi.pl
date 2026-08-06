@@ -11,6 +11,10 @@
 %
 % A file `lptp.qlf' is created.
 
+% SWI-Prolog 7 and later must be started with the `--traditional' flag.
+% Without it `[]' is a reserved constant distinct from the atom `[]', and
+% LPTP's handling of lists fails throughout the library.
+
 
 %%d io__lptp_home(gr::out)
 
@@ -60,8 +64,21 @@ read_with_variables(Term,VarL) :-
 
 io__exec_file(File) :- consult(File).
 
+%%d atomic_length(gr::in,int::out)
+
+% Not atom_length/2: SWI-Prolog reports 0 for `[]', whereas the printer
+% expects the 2 characters that name/2 yields.
+
+atomic_length(Atom,N) :-
+	name(Atom,CharL),
+	length(CharL,N).
+
 %%d initialization(any)
 
+:- if(\+ predicate_property(initialization(_),built_in)).
+
 initialization(Goal) :- call(Goal).
+
+:- endif.
 
 % swi.pl ends here
