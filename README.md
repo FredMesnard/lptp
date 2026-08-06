@@ -1,7 +1,13 @@
 # LPTP - A Logic Program Theorem Prover
 
+[![CI](https://github.com/FredMesnard/LPTP/actions/workflows/ci.yml/badge.svg)](https://github.com/FredMesnard/LPTP/actions/workflows/ci.yml)
+
 Note that a [web-based version of LPTP](https://ciao-lang.org/playground/lptp.html) is now available. 
 Please use a modern browser such as Google Chrome.
+
+The whole proof corpus is checked on every push under both SWI-Prolog and
+GNU Prolog. To run it yourself, `etc/run-tests.sh swi` or
+`etc/run-tests.sh gprolog` from the top directory.
 
 ## How to learn LPTP?
 

@@ -9,7 +9,7 @@ all [x,y]: div(?x,?y) <=>
  (ex z: succeeds nat(?z) & ?x @* ?z = ?y)
 ).
 
-:- lemma(div:plus,
+:- lemma((div):plus,
 all [x,y,z,d]: succeeds nat(?y) & succeeds nat(?d) &
  succeeds plus(?x,?y,?z) & div(?d,?x) & div(?d,?y) => div(?d,?z),
 assume(succeeds nat(?y) & succeeds nat(?d) &
@@ -34,7 +34,7 @@ assume(succeeds nat(?y) & succeeds nat(?d) &
  div(?d,?z))
 ).
 
-:- lemma(div:minus,
+:- lemma((div):minus,
 all [x,y,z,d]: succeeds nat(?z) & succeeds nat(?d) &
  succeeds plus(?x,?y,?z) & div(?d,?x) & div(?d,?z) => div(?d,?y),
 assume(succeeds nat(?z) & succeeds nat(?d) & succeeds plus(?x,?y,?z) &
@@ -154,7 +154,7 @@ assume(succeeds nat(?x) & succeeds nat(?y) & succeeds gcd_leq(?x,?y,?d),
  succeeds nat(?d))
 ).
 
-:- lemma(gcd:div,
+:- lemma(gcd:(div),
 (all [x,y,d]: succeeds gcd(?x,?y,?d) =>
   succeeds nat(?x) & succeeds nat(?y) => div(?d,?x) & div(?d,?y)) &
 (all [x,y,d]: succeeds gcd_leq(?x,?y,?d) =>
@@ -201,17 +201,17 @@ induction(
     [succeeds nat(?z) by lemma(plus:types:3),
      div(?d,?x) & div(?d,?z),
      succeeds nat(?d) by corollary(gcd:types),
-     div(?d,?y) by lemma(div:plus)],
+     div(?d,?y) by lemma((div):plus)],
     div(?d,?x) & div(?d,?y)),
    succeeds nat(?x) & succeeds nat(?y) => div(?d,?x) & div(?d,?y))])
 ).
 
-:- theorem(gcd:div,
+:- theorem(gcd:(div),
 all [x,y,d]: succeeds nat(?x) & succeeds nat(?y) & succeeds gcd(?x,?y,?d) =>
   div(?d,?x) & div(?d,?y),
 assume(succeeds nat(?x) & succeeds nat(?y) & succeeds gcd(?x,?y,?d),
  [succeeds gcd(?x,?y,?d) => succeeds nat(?x) & succeeds nat(?y) => 
-    div(?d,?x) & div(?d,?y) by lemma(gcd:div),
+    div(?d,?x) & div(?d,?y) by lemma(gcd:(div)),
   succeeds nat(?x) & succeeds nat(?y) => 
     div(?d,?x) & div(?d,?y),
   div(?d,?x) & div(?d,?y)],
@@ -270,7 +270,7 @@ induction(
     div(?e,?x) & div(?e,?y),
     [succeeds nat(?z) by lemma(plus:types:3),
      succeeds nat(?d) by corollary(gcd:types),
-     div(?e,?z) by lemma(div:minus),
+     div(?e,?z) by lemma((div):minus),
      div(?e,?d)],
     div(?e,?d)),
    all e: succeeds nat(?x) & succeeds nat(?y) & succeeds nat(?e) &

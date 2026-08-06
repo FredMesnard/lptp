@@ -29,6 +29,7 @@ SOURCES =	op.pl \
 RM =		/bin/rm -f
 MV =		/bin/mv -f
 CP = 		/bin/cp -f
+GPLC =		gplc
 
 # Create the file `pred.txt' containing all `%%d' definitions.
 def: $(SOURCES)
@@ -67,8 +68,9 @@ profile: $(SOURCES)
 	| sicstus
 
 # Compile LPTP for GNU Prolog
+# 16384 Kb of global stack overflows part way through `all.pl'.
 gprolog: lptp
-	gplc --global-size 16384 -o lptp lptp.pl
+	$(GPLC) --global-size 65536 -o lptp lptp.pl
 
 clean:
 	$(RM) *~ *mist mist* prolog/*~ *.ql lptp.pl lptp.qlf \

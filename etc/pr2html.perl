@@ -1,4 +1,4 @@
-#!/usr/local/bin/perl
+#!/usr/bin/env perl
 #   Author: Robert Staerk <staerk@saul.cis.upenn.edu>
 #  Created: Tue Feb  6 16:10:09 1996
 #  Changes: Fri Jun 13 18:22:25 1997
