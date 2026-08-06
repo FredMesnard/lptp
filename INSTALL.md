@@ -55,9 +55,9 @@ Below, `lptp` stands for that directory.
 
 - Replace the Prolog atom '/home/staerk/lptp' with the full  pathname to your LPTP directory. LPTP must know where it is located in the file system.
 
-- `src/system.pl` holds the path of one particular installation, so it is
-  not kept under version control. Every clone starts without it, and this
-  step is what creates it.
+- The `src/system.pl` in the repository is a copy of `sicstus.pl` naming
+  someone else's directory, so this step has to be done even though the
+  file is already there.
 
 
 ### (2) A first (optional) test: 

@@ -47,11 +47,13 @@ case "$system" in
 	;;
 esac
 
-# A few `.pr' files write their `.thm' next to the sources instead of into
-# tmp, and those are under version control. Prolog systems disagree on how
-# to print `$(x)', so a check run would otherwise leave them rewritten.
+# Put back the version-controlled files the run rewrites, so that checking
+# the corpus leaves no trace: src/system.pl, which was configured above, and
+# the `.thm' files a few `.pr' files write next to the sources rather than
+# into tmp -- Prolog systems disagree on how to print `$(x)'.
 if git -C "$root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     git -C "$root" checkout -- '*.thm' 2>/dev/null || true
+    git -C "$root" checkout -- src/system.pl 2>/dev/null || true
 fi
 
 checked=$(grep -c "LPTP-Message: .* o\.k\.$" "$out" || true)

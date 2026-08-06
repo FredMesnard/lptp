@@ -31,6 +31,17 @@ jobs:
       - name: Check the whole proof corpus
         run: etc/run-tests.sh ${{ matrix.prolog }}
 
+      # src/system.pl and some .thm files are version-controlled yet rewritten
+      # by a run, so the script puts them back. This is what says it worked.
+      - name: The run must leave the working tree untouched
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "the check run left the working tree dirty:"
+            git status --porcelain
+            git diff
+            exit 1
+          fi
+
       - name: Upload generated proofs
         if: always()
         uses: actions/upload-artifact@v7
